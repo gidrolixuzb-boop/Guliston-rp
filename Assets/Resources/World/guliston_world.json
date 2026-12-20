@@ -1,0 +1,1462 @@
+{
+  "worldName": "Guliston",
+  "version": 1,
+  "worldSizeMeters": 3000,
+  "chunkSizeMeters": 500,
+  "gridWidth": 6,
+  "gridHeight": 6,
+  "originX": -1500,
+  "originZ": -1500,
+  "chunks": [
+    {
+      "id": "chunk_0_5",
+      "gridX": 0,
+      "gridZ": 5,
+      "originX": -1500,
+      "originZ": 1000,
+      "centerX": -1250,
+      "centerZ": 1250,
+      "district": "Shimoli-g'arbiy istirohat zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_5",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_A",
+        "Parks/sport_maydonchasi",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Shimoliy sport majmuasi",
+          "type": "sport",
+          "x": -1250,
+          "z": 1290
+        },
+        {
+          "name": "Shimoli-g'arbiy mahalla",
+          "type": "mahalla",
+          "x": -1100,
+          "z": 1120
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1400,
+          "z": 1090
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_5",
+      "gridX": 1,
+      "gridZ": 5,
+      "originX": -1000,
+      "originZ": 1000,
+      "centerX": -750,
+      "centerZ": 1250,
+      "district": "Gulistonland madaniyat va istirohat bog'i",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_5",
+      "sceneName": "",
+      "prefabs": [
+        "Parks/gulistonland_kirish_darvozasi",
+        "Parks/gulistonland_attraksionlar",
+        "Parks/gulistonland_food_kort",
+        "Residential/mahalla_5qavat_A"
+      ],
+      "places": [
+        {
+          "name": "Gulistonland madaniyat va istirohat bog'i",
+          "type": "gulistonland",
+          "x": -750,
+          "z": 1290
+        },
+        {
+          "name": "Gulistonland kirish darvozasi",
+          "type": "park_kirish",
+          "x": -780,
+          "z": 1060
+        },
+        {
+          "name": "Gulistonland attraksionlar maydoni",
+          "type": "attraksion",
+          "x": -630,
+          "z": 1350
+        },
+        {
+          "name": "Gulistonland food-kort",
+          "type": "food_kort",
+          "x": -900,
+          "z": 1390
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_5",
+      "gridX": 2,
+      "gridZ": 5,
+      "originX": -500,
+      "originZ": 1000,
+      "centerX": -250,
+      "centerZ": 1250,
+      "district": "O'zbekiston–Xitoy do'stlik bog'i",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_5",
+      "sceneName": "",
+      "prefabs": [
+        "Parks/dostlik_bogi_pagoda",
+        "Parks/dostlik_bogi_ko_l",
+        "Parks/choyxona_bog",
+        "Residential/mahalla_4qavat_B"
+      ],
+      "places": [
+        {
+          "name": "O'zbekiston–Xitoy do'stlik bog'i",
+          "type": "dostlik_bogi",
+          "x": -250,
+          "z": 1280
+        },
+        {
+          "name": "Do'stlik bog'i pagodasi",
+          "type": "pagoda",
+          "x": -130,
+          "z": 1350
+        },
+        {
+          "name": "Do'stlik bog'i ko'li",
+          "type": "ko_l",
+          "x": -270,
+          "z": 1400
+        },
+        {
+          "name": "Do'stlik bog'i choyxonasi",
+          "type": "choyxona",
+          "x": -390,
+          "z": 1380
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_5",
+      "gridX": 3,
+      "gridZ": 5,
+      "originX": 0,
+      "originZ": 1000,
+      "centerX": 250,
+      "centerZ": 1250,
+      "district": "Shimoli-sharqiy ta'lim va mahalla zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_5",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_B",
+        "Residential/mahalla_4qavat_C",
+        "Education/maktab_24",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "24-umumta'lim maktabi",
+          "type": "maktab",
+          "x": 250,
+          "z": 1310
+        },
+        {
+          "name": "Shimoli-sharqiy mahalla",
+          "type": "mahalla",
+          "x": 400,
+          "z": 1120
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 100,
+          "z": 1110
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_5",
+      "gridX": 4,
+      "gridZ": 5,
+      "originX": 500,
+      "originZ": 1000,
+      "centerX": 750,
+      "centerZ": 1250,
+      "district": "Shimoli-sharqiy turar-joy dahasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_5",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_A",
+        "Residential/mahalla_5qavat_A",
+        "Commercial/minimarket_24_7_C",
+        "Service/zapravka_A"
+      ],
+      "places": [
+        {
+          "name": "Shimoli-sharqiy mahalla",
+          "type": "mahalla",
+          "x": 760,
+          "z": 1190
+        },
+        {
+          "name": "Zapravka №1 (Shimoli-sharq)",
+          "type": "zapravka",
+          "x": 610,
+          "z": 1090
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 890,
+          "z": 1360
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_5",
+      "gridX": 5,
+      "gridZ": 5,
+      "originX": 1000,
+      "originZ": 1000,
+      "centerX": 1250,
+      "centerZ": 1250,
+      "district": "Sharqiy darvoza mahallasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_5",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_B",
+        "Residential/mahalla_5qavat_C",
+        "Food/choyxona_A",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Sharqiy darvoza mahallasi",
+          "type": "mahalla",
+          "x": 1250,
+          "z": 1150
+        },
+        {
+          "name": "Sharqiy choyxona",
+          "type": "choyxona",
+          "x": 1110,
+          "z": 1370
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 1400,
+          "z": 1380
+        }
+      ]
+    },
+    {
+      "id": "chunk_0_4",
+      "gridX": 0,
+      "gridZ": 4,
+      "originX": -1500,
+      "originZ": 500,
+      "centerX": -1250,
+      "centerZ": 750,
+      "district": "Shimoli-g'arbiy mahalla va maktab",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_4",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_A",
+        "Residential/mahalla_4qavat_B",
+        "Education/maktab_13",
+        "Service/zapravka_B",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "13-maktab",
+          "type": "maktab",
+          "x": -1180,
+          "z": 830
+        },
+        {
+          "name": "Zapravka №2 (Shimoli-g'arb)",
+          "type": "zapravka",
+          "x": -1100,
+          "z": 600
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1400,
+          "z": 630
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_4",
+      "gridX": 1,
+      "gridZ": 4,
+      "originX": -1000,
+      "originZ": 500,
+      "centerX": -750,
+      "centerZ": 750,
+      "district": "Universitet kampusi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_4",
+      "sceneName": "",
+      "prefabs": [
+        "Education/universitet_asosiy_bino",
+        "Residential/mahalla_4qavat_C",
+        "Food/choyxona_A",
+        "Commercial/minimarket_24_7_C"
+      ],
+      "places": [
+        {
+          "name": "Guliston davlat universiteti",
+          "type": "universitet",
+          "x": -780,
+          "z": 790
+        },
+        {
+          "name": "Talabalar choyxonasi",
+          "type": "choyxona",
+          "x": -600,
+          "z": 870
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -600,
+          "z": 600
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_4",
+      "gridX": 2,
+      "gridZ": 4,
+      "originX": -500,
+      "originZ": 500,
+      "centerX": -250,
+      "centerZ": 750,
+      "district": "G'arbiy markaz mahallasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_4",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_B",
+        "Residential/mahalla_4qavat_A",
+        "Commercial/minimarket_24_7_C",
+        "Food/choyxona_B"
+      ],
+      "places": [
+        {
+          "name": "G'arbiy markaz choyxonasi",
+          "type": "choyxona",
+          "x": -220,
+          "z": 850
+        },
+        {
+          "name": "G'arbiy markaz mahallasi",
+          "type": "mahalla",
+          "x": -390,
+          "z": 610
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -90,
+          "z": 630
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_4",
+      "gridX": 3,
+      "gridZ": 4,
+      "originX": 0,
+      "originZ": 500,
+      "centerX": 250,
+      "centerZ": 750,
+      "district": "Shimoliy markaz va savdo kvartali",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_4",
+      "sceneName": "",
+      "prefabs": [
+        "Commercial/kiyim_dokoni",
+        "Commercial/biznes_markaz_A",
+        "Residential/mahalla_4qavat_C",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Kiyim do'koni 'Guliston Style'",
+          "type": "kiyim_dokoni",
+          "x": 230,
+          "z": 770
+        },
+        {
+          "name": "Shimoliy biznes markazi",
+          "type": "biznes_markaz",
+          "x": 400,
+          "z": 870
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 100,
+          "z": 590
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_4",
+      "gridX": 4,
+      "gridZ": 4,
+      "originX": 500,
+      "originZ": 500,
+      "centerX": 750,
+      "centerZ": 750,
+      "district": "Shimoli-sharqiy servis zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_4",
+      "sceneName": "",
+      "prefabs": [
+        "Service/avtoservis_ustaxona",
+        "Service/zapravka_C",
+        "Residential/mahalla_5qavat_A",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "Avtoservis 'Guliston Motors'",
+          "type": "avtoservis",
+          "x": 730,
+          "z": 730
+        },
+        {
+          "name": "Zapravka №3 (Sharqiy)",
+          "type": "zapravka",
+          "x": 900,
+          "z": 610
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 600,
+          "z": 900
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_4",
+      "gridX": 5,
+      "gridZ": 4,
+      "originX": 1000,
+      "originZ": 500,
+      "centerX": 1250,
+      "centerZ": 750,
+      "district": "Sharqiy sanoat va servis zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_4",
+      "sceneName": "",
+      "prefabs": [
+        "Industrial/ombor_A",
+        "Service/avtoservis_ustaxona",
+        "Residential/mahalla_4qavat_B",
+        "Food/choyxona_B"
+      ],
+      "places": [
+        {
+          "name": "Sharqiy avtoservis",
+          "type": "avtoservis",
+          "x": 1250,
+          "z": 780
+        },
+        {
+          "name": "Sharqiy ombor bazasi",
+          "type": "ombor",
+          "x": 1390,
+          "z": 890
+        },
+        {
+          "name": "Choyxona 'Sharq'",
+          "type": "choyxona",
+          "x": 1110,
+          "z": 610
+        }
+      ]
+    },
+    {
+      "id": "chunk_0_3",
+      "gridX": 0,
+      "gridZ": 3,
+      "originX": -1500,
+      "originZ": 0,
+      "centerX": -1250,
+      "centerZ": 250,
+      "district": "G'arbiy mahalla va bog'",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_3",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_A",
+        "Residential/mahalla_5qavat_B",
+        "Parks/mahalla_bog_i",
+        "Commercial/minimarket_24_7_C"
+      ],
+      "places": [
+        {
+          "name": "G'arbiy mahalla bog'i",
+          "type": "mahalla_bog_i",
+          "x": -1230,
+          "z": 280
+        },
+        {
+          "name": "G'arbiy mahalla",
+          "type": "mahalla",
+          "x": -1390,
+          "z": 110
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1100,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_3",
+      "gridX": 1,
+      "gridZ": 3,
+      "originX": -1000,
+      "originZ": 0,
+      "centerX": -750,
+      "centerZ": 250,
+      "district": "Tibbiyot va jamoat xizmatlari zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_3",
+      "sceneName": "",
+      "prefabs": [
+        "Healthcare/shifoxona_asosiy_bino",
+        "Healthcare/shifoxona_shoshilinch",
+        "Residential/mahalla_5qavat_A",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Sirdaryo viloyat shifoxonasi",
+          "type": "shifoxona",
+          "x": -740,
+          "z": 290
+        },
+        {
+          "name": "Shoshilinch tibbiy yordam bo'limi",
+          "type": "shifoxona",
+          "x": -860,
+          "z": 130
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -600,
+          "z": 110
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_3",
+      "gridX": 2,
+      "gridZ": 3,
+      "originX": -500,
+      "originZ": 0,
+      "centerX": -250,
+      "centerZ": 250,
+      "district": "Hokimlik va ma'muriy markaz",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_3",
+      "sceneName": "",
+      "prefabs": [
+        "Civic/hokimlik_binosi",
+        "Civic/hokimlik_maydoni",
+        "Residential/mahalla_5qavat_C",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "Sirdaryo viloyati hokimligi",
+          "type": "hokimlik",
+          "x": -250,
+          "z": 280
+        },
+        {
+          "name": "Hokimlik maydoni",
+          "type": "maydon",
+          "x": -140,
+          "z": 160
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -400,
+          "z": 120
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_3",
+      "gridX": 3,
+      "gridZ": 3,
+      "originX": 0,
+      "originZ": 0,
+      "centerX": 250,
+      "centerZ": 250,
+      "district": "Markaziy maydon",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_3",
+      "sceneName": "",
+      "prefabs": [
+        "Civic/markaziy_maydon",
+        "Civic/markaziy_fontan",
+        "Civic/amir_temur_haykali",
+        "Food/kafe_markaziy",
+        "Residential/mahalla_5qavat_A"
+      ],
+      "places": [
+        {
+          "name": "Markaziy maydon",
+          "type": "markaziy_maydon",
+          "x": 250,
+          "z": 250
+        },
+        {
+          "name": "Markaziy fontan",
+          "type": "fontan",
+          "x": 310,
+          "z": 310
+        },
+        {
+          "name": "Amir Temur haykali",
+          "type": "haykal",
+          "x": 210,
+          "z": 370
+        },
+        {
+          "name": "Kafe 'Markaziy'",
+          "type": "kafe",
+          "x": 400,
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_3",
+      "gridX": 4,
+      "gridZ": 3,
+      "originX": 500,
+      "originZ": 0,
+      "centerX": 750,
+      "centerZ": 250,
+      "district": "Sharqiy savdo kvartali",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_3",
+      "sceneName": "",
+      "prefabs": [
+        "Commercial/savdo_markazi_A",
+        "Residential/mahalla_5qavat_B",
+        "Commercial/minimarket_24_7_C",
+        "Food/choyxona_A"
+      ],
+      "places": [
+        {
+          "name": "Sharqiy savdo markazi",
+          "type": "savdo_markazi",
+          "x": 750,
+          "z": 280
+        },
+        {
+          "name": "Choyxona 'Guliston'",
+          "type": "choyxona",
+          "x": 610,
+          "z": 110
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 890,
+          "z": 400
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_3",
+      "gridX": 5,
+      "gridZ": 3,
+      "originX": 1000,
+      "originZ": 0,
+      "centerX": 1250,
+      "centerZ": 250,
+      "district": "Sharqiy mahalla va maktab",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_3",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_C",
+        "Residential/mahalla_5qavat_A",
+        "Education/maktab_7",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "7-maktab",
+          "type": "maktab",
+          "x": 1270,
+          "z": 310
+        },
+        {
+          "name": "Sharqiy mahalla",
+          "type": "mahalla",
+          "x": 1120,
+          "z": 100
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 1400,
+          "z": 110
+        }
+      ]
+    },
+    {
+      "id": "chunk_0_2",
+      "gridX": 0,
+      "gridZ": 2,
+      "originX": -1500,
+      "originZ": -500,
+      "centerX": -1250,
+      "centerZ": -250,
+      "district": "Janubi-g'arbiy mahalla",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_2",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_A",
+        "Residential/mahalla_5qavat_C",
+        "Food/choyxona_B",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Janubi-g'arbiy choyxona",
+          "type": "choyxona",
+          "x": -1230,
+          "z": -200
+        },
+        {
+          "name": "Janubi-g'arbiy mahalla",
+          "type": "mahalla",
+          "x": -1380,
+          "z": -380
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1100,
+          "z": -390
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_2",
+      "gridX": 1,
+      "gridZ": 2,
+      "originX": -1000,
+      "originZ": -500,
+      "centerX": -750,
+      "centerZ": -250,
+      "district": "Ichki ishlar va xavfsizlik zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_2",
+      "sceneName": "",
+      "prefabs": [
+        "Civic/iib_ypx_binosi",
+        "Civic/ypx_avtoturargohi",
+        "Residential/mahalla_5qavat_A",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "Ichki ishlar bo'limi (YPX)",
+          "type": "ypx",
+          "x": -750,
+          "z": -210
+        },
+        {
+          "name": "YPX avtoturargohi",
+          "type": "ypx",
+          "x": -620,
+          "z": -230
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -890,
+          "z": -400
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_2",
+      "gridX": 2,
+      "gridZ": 2,
+      "originX": -500,
+      "originZ": -500,
+      "centerX": -250,
+      "centerZ": -250,
+      "district": "Markaziy bozor",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_2",
+      "sceneName": "",
+      "prefabs": [
+        "Market/bozor_kirish_darvozasi",
+        "Market/bozor_osh_rastasi",
+        "Market/bozor_somsa_rastasi",
+        "Market/bozor_lagmon_rastasi",
+        "Market/bozor_sabzavot_qatori",
+        "Commercial/minimarket_24_7_C"
+      ],
+      "places": [
+        {
+          "name": "Markaziy bozor",
+          "type": "bozor",
+          "x": -250,
+          "z": -250
+        },
+        {
+          "name": "Osh rastalari",
+          "type": "osh_rastasi",
+          "x": -360,
+          "z": -170
+        },
+        {
+          "name": "Somsa rastalari",
+          "type": "somsa_rastasi",
+          "x": -290,
+          "z": -120
+        },
+        {
+          "name": "Lag'mon rastalari",
+          "type": "lagmon_rastasi",
+          "x": -150,
+          "z": -150
+        },
+        {
+          "name": "Sabzavot qatori",
+          "type": "sabzavot_qatori",
+          "x": -120,
+          "z": -330
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -390,
+          "z": -400
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_2",
+      "gridX": 3,
+      "gridZ": 2,
+      "originX": 0,
+      "originZ": -500,
+      "centerX": 250,
+      "centerZ": -250,
+      "district": "Madaniyat kvartali",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_2",
+      "sceneName": "",
+      "prefabs": [
+        "Culture/drama_teatri",
+        "Culture/olkashunoslik_muzeyi",
+        "Culture/markaziy_kutubxona",
+        "Residential/mahalla_4qavat_B"
+      ],
+      "places": [
+        {
+          "name": "Guliston davlat drama teatri",
+          "type": "drama_teatri",
+          "x": 170,
+          "z": -180
+        },
+        {
+          "name": "O'lkashunoslik muzeyi",
+          "type": "muzey",
+          "x": 350,
+          "z": -150
+        },
+        {
+          "name": "Markaziy kutubxona",
+          "type": "kutubxona",
+          "x": 250,
+          "z": -360
+        },
+        {
+          "name": "Madaniyat kvartali mahallasi",
+          "type": "mahalla",
+          "x": 100,
+          "z": -390
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_2",
+      "gridX": 4,
+      "gridZ": 2,
+      "originX": 500,
+      "originZ": -500,
+      "centerX": 750,
+      "centerZ": -250,
+      "district": "Avtosalon va servis zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_2",
+      "sceneName": "",
+      "prefabs": [
+        "Commercial/avtosalon_asosiy_bino",
+        "Commercial/avtosalon_ko_rgazma",
+        "Residential/mahalla_4qavat_C",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Avtosalon 'Guliston Auto'",
+          "type": "avtosalon",
+          "x": 730,
+          "z": -230
+        },
+        {
+          "name": "Avtosalon ko'rgazma maydoni",
+          "type": "avtosalon",
+          "x": 880,
+          "z": -230
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 610,
+          "z": -400
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_2",
+      "gridX": 5,
+      "gridZ": 2,
+      "originX": 1000,
+      "originZ": -500,
+      "centerX": 1250,
+      "centerZ": -250,
+      "district": "Janubi-sharqiy xizmat zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_2",
+      "sceneName": "",
+      "prefabs": [
+        "Service/avtoservis_ustaxona",
+        "Service/zapravka_C",
+        "Residential/mahalla_4qavat_A",
+        "Food/choyxona_A"
+      ],
+      "places": [
+        {
+          "name": "Avtoservis 'Usta'",
+          "type": "avtoservis",
+          "x": 1250,
+          "z": -210
+        },
+        {
+          "name": "Zapravka №4 (Janubi-sharq)",
+          "type": "zapravka",
+          "x": 1110,
+          "z": -120
+        },
+        {
+          "name": "Choyxona 'Shod'",
+          "type": "choyxona",
+          "x": 1390,
+          "z": -390
+        }
+      ]
+    },
+    {
+      "id": "chunk_0_1",
+      "gridX": 0,
+      "gridZ": 1,
+      "originX": -1500,
+      "originZ": -1000,
+      "centerX": -1250,
+      "centerZ": -750,
+      "district": "Janubi-g'arbiy ta'lim va mahalla zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_1",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_A",
+        "Residential/mahalla_4qavat_B",
+        "Education/maktab_5",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "5-maktab",
+          "type": "maktab",
+          "x": -1250,
+          "z": -690
+        },
+        {
+          "name": "Janubi-g'arbiy mahalla",
+          "type": "mahalla",
+          "x": -1390,
+          "z": -880
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1110,
+          "z": -890
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_1",
+      "gridX": 1,
+      "gridZ": 1,
+      "originX": -1000,
+      "originZ": -1000,
+      "centerX": -750,
+      "centerZ": -750,
+      "district": "Janubi-g'arbiy xizmat ko'rsatish zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_1",
+      "sceneName": "",
+      "prefabs": [
+        "Service/zapravka_A",
+        "Service/avtoyuvish",
+        "Residential/mahalla_4qavat_C",
+        "Food/choyxona_B"
+      ],
+      "places": [
+        {
+          "name": "Zapravka №5 (Janubi-g'arb)",
+          "type": "zapravka",
+          "x": -750,
+          "z": -710
+        },
+        {
+          "name": "Avtoyuvish shoxobchasi",
+          "type": "avtoyuvish",
+          "x": -610,
+          "z": -650
+        },
+        {
+          "name": "Choyxona 'Mahalla'",
+          "type": "choyxona",
+          "x": -880,
+          "z": -890
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_1",
+      "gridX": 2,
+      "gridZ": 1,
+      "originX": -500,
+      "originZ": -1000,
+      "centerX": -250,
+      "centerZ": -750,
+      "district": "Janubiy markaz mahallasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_1",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_C",
+        "Residential/mahalla_4qavat_A",
+        "Food/choyxona_A",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "Choyxona 'Guliston'",
+          "type": "choyxona",
+          "x": -230,
+          "z": -700
+        },
+        {
+          "name": "Janubiy markaz mahallasi",
+          "type": "mahalla",
+          "x": -380,
+          "z": -880
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -100,
+          "z": -890
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_1",
+      "gridX": 3,
+      "gridZ": 1,
+      "originX": 0,
+      "originZ": -1000,
+      "centerX": 250,
+      "centerZ": -750,
+      "district": "Avtovokzal va transport tuguni",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_1",
+      "sceneName": "",
+      "prefabs": [
+        "Transport/avtovokzal_binosi",
+        "Transport/avtovokzal_perronlari",
+        "Transport/avtovokzal_avtoturargohi",
+        "Commercial/minimarket_24_7_C",
+        "Residential/mahalla_4qavat_B"
+      ],
+      "places": [
+        {
+          "name": "Guliston avtovokzali",
+          "type": "avtovokzal",
+          "x": 250,
+          "z": -710
+        },
+        {
+          "name": "Avtovokzal perronlari",
+          "type": "avtovokzal",
+          "x": 380,
+          "z": -730
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 110,
+          "z": -900
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_1",
+      "gridX": 4,
+      "gridZ": 1,
+      "originX": 500,
+      "originZ": -1000,
+      "centerX": 750,
+      "centerZ": -750,
+      "district": "Janubi-sharqiy savdo va xizmat zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_1",
+      "sceneName": "",
+      "prefabs": [
+        "Service/zapravka_B",
+        "Commercial/savdo_markazi_B",
+        "Residential/mahalla_5qavat_A",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Zapravka №6 (Janubi-sharq)",
+          "type": "zapravka",
+          "x": 620,
+          "z": -620
+        },
+        {
+          "name": "Savdo markazi 'Janubiy'",
+          "type": "savdo_markazi",
+          "x": 770,
+          "z": -720
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 890,
+          "z": -890
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_1",
+      "gridX": 5,
+      "gridZ": 1,
+      "originX": 1000,
+      "originZ": -1000,
+      "centerX": 1250,
+      "centerZ": -750,
+      "district": "Janubi-sharqiy mahalla va maktab",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_1",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_B",
+        "Residential/mahalla_5qavat_B",
+        "Education/maktab_18",
+        "Commercial/minimarket_24_7_C"
+      ],
+      "places": [
+        {
+          "name": "18-maktab",
+          "type": "maktab",
+          "x": 1250,
+          "z": -700
+        },
+        {
+          "name": "Janubi-sharqiy mahalla",
+          "type": "mahalla",
+          "x": 1110,
+          "z": -880
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 1390,
+          "z": -890
+        }
+      ]
+    },
+    {
+      "id": "chunk_0_0",
+      "gridX": 0,
+      "gridZ": 0,
+      "originX": -1500,
+      "originZ": -1500,
+      "centerX": -1250,
+      "centerZ": -1250,
+      "district": "Janubiy kirish mahallasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_0_0",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_4qavat_A",
+        "Residential/mahalla_5qavat_C",
+        "Parks/mahalla_bog_i",
+        "Commercial/minimarket_24_7_B"
+      ],
+      "places": [
+        {
+          "name": "Janubiy kirish mahallasi",
+          "type": "mahalla",
+          "x": -1250,
+          "z": -1270
+        },
+        {
+          "name": "Mahalla bog'i",
+          "type": "mahalla_bog_i",
+          "x": -1120,
+          "z": -1150
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -1390,
+          "z": -1110
+        }
+      ]
+    },
+    {
+      "id": "chunk_1_0",
+      "gridX": 1,
+      "gridZ": 0,
+      "originX": -1000,
+      "originZ": -1500,
+      "centerX": -750,
+      "centerZ": -1250,
+      "district": "Janubi-g'arbiy sanoat va servis zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_1_0",
+      "sceneName": "",
+      "prefabs": [
+        "Industrial/ombor_A",
+        "Service/avtoservis_ustaxona",
+        "Residential/mahalla_4qavat_C",
+        "Food/choyxona_B"
+      ],
+      "places": [
+        {
+          "name": "Janubi-g'arbiy avtoservis",
+          "type": "avtoservis",
+          "x": -750,
+          "z": -1230
+        },
+        {
+          "name": "Janubi-g'arbiy ombor bazasi",
+          "type": "ombor",
+          "x": -610,
+          "z": -1130
+        },
+        {
+          "name": "Choyxona 'Janub'",
+          "type": "choyxona",
+          "x": -890,
+          "z": -1390
+        }
+      ]
+    },
+    {
+      "id": "chunk_2_0",
+      "gridX": 2,
+      "gridZ": 0,
+      "originX": -500,
+      "originZ": -1500,
+      "centerX": -250,
+      "centerZ": -1250,
+      "district": "Janubiy bog' va istirohat zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_2_0",
+      "sceneName": "",
+      "prefabs": [
+        "Parks/janubiy_bog_kirish",
+        "Parks/janubiy_bog_sayilgoh",
+        "Residential/mahalla_4qavat_A",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Janubiy bog'",
+          "type": "bog",
+          "x": -250,
+          "z": -1230
+        },
+        {
+          "name": "Janubiy bog' sayilgohi",
+          "type": "sayilgoh",
+          "x": -150,
+          "z": -1150
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": -390,
+          "z": -1400
+        }
+      ]
+    },
+    {
+      "id": "chunk_3_0",
+      "gridX": 3,
+      "gridZ": 0,
+      "originX": 0,
+      "originZ": -1500,
+      "centerX": 250,
+      "centerZ": -1250,
+      "district": "Janubiy darvoza va xizmat zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_3_0",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_A",
+        "Residential/mahalla_4qavat_B",
+        "Service/zapravka_B",
+        "Commercial/minimarket_24_7_C"
+      ],
+      "places": [
+        {
+          "name": "Zapravka №7 (Janubiy darvoza)",
+          "type": "zapravka",
+          "x": 250,
+          "z": -1150
+        },
+        {
+          "name": "Janubiy darvoza mahallasi",
+          "type": "mahalla",
+          "x": 110,
+          "z": -1350
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 390,
+          "z": -1390
+        }
+      ]
+    },
+    {
+      "id": "chunk_4_0",
+      "gridX": 4,
+      "gridZ": 0,
+      "originX": 500,
+      "originZ": -1500,
+      "centerX": 750,
+      "centerZ": -1250,
+      "district": "Janubi-sharqiy ishlab chiqarish zonasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_4_0",
+      "sceneName": "",
+      "prefabs": [
+        "Industrial/ombor_A",
+        "Industrial/ishlab_chiqarish_sex",
+        "Residential/mahalla_4qavat_A",
+        "Food/choyxona_B"
+      ],
+      "places": [
+        {
+          "name": "Ishlab chiqarish sexi",
+          "type": "sanoat",
+          "x": 750,
+          "z": -1220
+        },
+        {
+          "name": "Janubi-sharqiy ombor bazasi",
+          "type": "ombor",
+          "x": 890,
+          "z": -1120
+        },
+        {
+          "name": "Choyxona 'Ishchi'",
+          "type": "choyxona",
+          "x": 610,
+          "z": -1390
+        }
+      ]
+    },
+    {
+      "id": "chunk_5_0",
+      "gridX": 5,
+      "gridZ": 0,
+      "originX": 1000,
+      "originZ": -1500,
+      "centerX": 1250,
+      "centerZ": -1250,
+      "district": "Janubi-sharqiy darvoza mahallasi",
+      "enabled": true,
+      "prefabPath": "World/Chunks/chunk_5_0",
+      "sceneName": "",
+      "prefabs": [
+        "Residential/mahalla_5qavat_C",
+        "Residential/mahalla_4qavat_C",
+        "Parks/mahalla_bog_i",
+        "Commercial/minimarket_24_7_A"
+      ],
+      "places": [
+        {
+          "name": "Janubi-sharqiy darvoza mahallasi",
+          "type": "mahalla",
+          "x": 1250,
+          "z": -1270
+        },
+        {
+          "name": "Mahalla bog'i",
+          "type": "mahalla_bog_i",
+          "x": 1380,
+          "z": -1150
+        },
+        {
+          "name": "Minimarket 24/7",
+          "type": "minimarket",
+          "x": 1110,
+          "z": -1110
+        }
+      ]
+    }
+  ]
+}

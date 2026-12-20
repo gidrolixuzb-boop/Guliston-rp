@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f543720f52e1d7f5b0b8799fafb98db3, type: 3}
+  m_Name: shop_avtoservis
+  m_EditorClassIdentifier: 
+  id: shop_avtoservis
+  displayName: "Avtoservis"
+  shopType: 3
+  promptText: "Sotib olish"
+  greetingText: "Ta'mirlash xizmatlari"
+  offers:
+  - item: {fileID: 11400000, guid: 72ac7bf4f7d16032fbba675e384845dc, type: 2}
+    priceOverride: 0
+  - item: {fileID: 11400000, guid: f8de8e3b5b7180f4f5de8a24eada6df2, type: 2}
+    priceOverride: 0
