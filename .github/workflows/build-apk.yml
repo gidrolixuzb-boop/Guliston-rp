@@ -1,8 +1,6 @@
 name: Build Guliston RP APK
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -12,17 +10,75 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          lfs: true
 
-      - name: Build Unity Android APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      - name: Setup Unity 2022.3.59f1 with Android
+        id: unity-setup
+        uses: RageAgainstThePixel/unity-setup@v3
         with:
-          targetPlatform: Android
-          unityVersion: 2022.3.59f1
-          androidAppBundle: false
-          buildName: GulistonRP
+          unity-version: 2022.3.59f1
+          build-targets: Android
+
+      - name: Activate Unity Personal License
+        uses: RageAgainstThePixel/activate-unity-license@v3
+        with:
+          license: 'personal'
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+
+      - name: Create headless Android APK build script
+        run: |
+          mkdir -p Assets/Scripts/Editor Builds/Android
+          cat << 'CS' > Assets/Scripts/Editor/AutoBuildAndroid.cs
+          using System.IO;
+          using System.Linq;
+          using UnityEditor;
+          using UnityEditor.Build.Reporting;
+          using UnityEngine;
+
+          public static class AutoBuildAndroid
+          {
+              public static void BuildApk()
+              {
+                  var scenes = AssetDatabase.FindAssets("t:Scene", new[] { "Assets" })
+                      .Select(AssetDatabase.GUIDToAssetPath)
+                      .ToArray();
+
+                  if (scenes.Length == 0)
+                  {
+                      EditorApplication.ExecuteMenuItem("Guliston/Tools/Build Test Scene");
+                      scenes = AssetDatabase.FindAssets("t:Scene", new[] { "Assets" })
+                          .Select(AssetDatabase.GUIDToAssetPath)
+                          .ToArray();
+                  }
+
+                  PlayerSettings.companyName = "GulistonStudio";
+                  PlayerSettings.productName = "Guliston RP";
+                  PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.gulistonstudio.gulistonrp");
+                  PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+                  EditorUserBuildSettings.buildAppBundle = false;
+
+                  var outputPath = Path.GetFullPath("Builds/Android/GulistonRP.apk");
+                  var report = BuildPipeline.BuildPlayer(scenes, outputPath, BuildTarget.Android, BuildOptions.None);
+                  if (report.summary.result != BuildResult.Succeeded)
+                  {
+                      throw new System.Exception("Android build failed: " + report.summary.result);
+                  }
+              }
+          }
+          CS
+
+      - name: Build Android APK
+        run: |
+          "${{ steps.unity-setup.outputs.unity-editor-path }}" \
+            -batchmode -quit -nographics \
+            -projectPath "$PWD" \
+            -buildTarget Android \
+            -executeMethod AutoBuildAndroid.BuildApk \
+            -logFile -
+
+      - name: Upload GulistonRP.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: GulistonRP-APK
+          path: Builds/Android/GulistonRP.apk
+
