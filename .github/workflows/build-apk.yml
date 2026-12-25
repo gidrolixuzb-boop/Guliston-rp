@@ -11,13 +11,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Unity 2022.3 with Android
+      - name: Setup Unity 2022.3.62f3 with Android
         id: unity-setup
         uses: RageAgainstThePixel/unity-setup@v3
         with:
-          unity-version: 2022.3.59f1
+          unity-version: 2022.3.62f3
           version-file: None
-          allow-security-alert: true
           build-targets: Android
 
       - name: Activate Unity Personal License
@@ -36,6 +35,7 @@ jobs:
           using UnityEditor;
           using UnityEditor.Build.Reporting;
           using UnityEngine;
+          using Guliston.EditorTools;
 
           public static class AutoBuildAndroid
           {
@@ -47,16 +47,16 @@ jobs:
 
                   if (scenes.Length == 0)
                   {
-                      EditorApplication.ExecuteMenuItem("Guliston/Tools/Build Test Scene");
-                      scenes = AssetDatabase.FindAssets("t:Scene", new[] { "Assets" })
-                          .Select(AssetDatabase.GUIDToAssetPath)
-                          .ToArray();
+                      string created = Stage7GtaSceneBuilder.BuildGtaSandboxSilent();
+                      scenes = new[] { created };
                   }
 
                   PlayerSettings.companyName = "GulistonStudio";
                   PlayerSettings.productName = "Guliston RP";
                   PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.gulistonstudio.gulistonrp");
                   PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+                  PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+                  PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
                   EditorUserBuildSettings.buildAppBundle = false;
 
                   var outputPath = Path.GetFullPath("Builds/Android/GulistonRP.apk");

@@ -76,7 +76,7 @@ namespace Guliston.Optimization
                     return null;
                 }
 
-                instance = CreateInstance(false);
+                instance = CreateInstance(false, false);
                 if (instance == null)
                 {
                     return null;
@@ -149,7 +149,7 @@ namespace Guliston.Optimization
             _rented.Clear();
         }
 
-        private GameObject CreateInstance(bool active)
+        private GameObject CreateInstance(bool active, bool pushToAvailable = true)
         {
             GameObject instance = Instantiate(prefab, transform, false);
             instance.SetActive(active);
@@ -160,7 +160,7 @@ namespace Guliston.Optimization
             }
 
             pooled.Pool = this;
-            if (!active)
+            if (!active && pushToAvailable)
             {
                 _available.Push(instance);
             }
