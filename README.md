@@ -7,7 +7,7 @@
 - **Dunyo:** 3 km x 3 km (3000 m x 3000 m), tekis, 500 m x 500 m o'lchamdagi 6 x 6 = 36 chunk.
 - **Hozirgi holat:** 1–6-bosqichlar bajarilgan va 7-bosqich (qurol va jang, NPC AI, 5 yulduzli qidiruv tizimi, tank, samolyot va GTA Sandbox sahna generatori) qo‘shilgan. Hujjat: [`Docs/STAGE7_GTA_AND_3D_MODELS.md`](Docs/STAGE7_GTA_AND_3D_MODELS.md).
 
-> Tekshiruv haqida: bu muhitda Unity Editor yo‘q. Barcha 65 ta C# skript `dotnet` kompilyatorida Unity API stub'lari bilan tekshirilgan. Unity'dagi haqiqiy Play rejimi, `WheelCollider` fizikasi, uGUI tugmalari va telefonda sensorli boshqaruv Unity Editor / APK build orqali sinalishi kerak.
+> Tekshiruv haqida: bu muhitda Unity Editor yo‘q. Barcha 66 ta C# skript `dotnet` kompilyatorida Unity API stub'lari bilan tekshirilgan. Unity'dagi haqiqiy Play rejimi, `WheelCollider` fizikasi, uGUI tugmalari va telefonda sensorli boshqaruv Unity Editor / APK build orqali sinalishi kerak.
 
 ---
 

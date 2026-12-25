@@ -4,13 +4,17 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Guliston.AI;
 using Guliston.Combat;
 using Guliston.Core;
 using Guliston.Economy;
 using Guliston.Player;
 using Guliston.Save;
+using Guliston.UI;
+using Guliston.UI.Controls;
 using Guliston.Vehicles;
 using Guliston.World.Streaming;
 
@@ -70,6 +74,9 @@ namespace Guliston.EditorTools
             CreateShowcaseCar(new Vector3(8f, 0.8f, 10f));
             CreateTank(new Vector3(-12f, 0.9f, 18f));
             CreateAirplane(new Vector3(45f, 1.8f, 40f));
+
+            // Telefon uchun sensorli boshqaruv UI (Joystick, LookArea, Otish, Kirish, Yugurish, Sakrash, Qurol, Reload, Wanted HUD)
+            CreateMobileCanvas(player);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -320,6 +327,153 @@ namespace Guliston.EditorTools
             }
 
             return obj;
+        }
+
+        private static void CreateMobileCanvas(GameObject player)
+        {
+            GameObject esGo = new GameObject("EventSystem");
+            esGo.AddComponent<EventSystem>();
+            esGo.AddComponent<StandaloneInputModule>();
+
+            GameObject canvasGo = new GameObject("MobileHUD_Canvas");
+            Canvas canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.matchWidthOrHeight = 0.5f;
+            canvasGo.AddComponent<GraphicRaycaster>();
+
+            GameObject safeGo = new GameObject("SafeArea", typeof(RectTransform));
+            safeGo.transform.SetParent(canvasGo.transform, false);
+            RectTransform safeRect = safeGo.GetComponent<RectTransform>();
+            safeRect.anchorMin = Vector2.zero;
+            safeRect.anchorMax = Vector2.one;
+            safeRect.offsetMin = Vector2.zero;
+            safeRect.offsetMax = Vector2.zero;
+            safeGo.AddComponent<SafeAreaFitter>();
+
+            // O'ng tomon kamera surish maydoni (boshqa tugmalar ostida).
+            GameObject lookGo = new GameObject("TouchLookArea", typeof(RectTransform), typeof(Image));
+            lookGo.transform.SetParent(safeGo.transform, false);
+            RectTransform lookRect = lookGo.GetComponent<RectTransform>();
+            lookRect.anchorMin = new Vector2(0.45f, 0f);
+            lookRect.anchorMax = Vector2.one;
+            lookRect.offsetMin = Vector2.zero;
+            lookRect.offsetMax = Vector2.zero;
+            Image lookImg = lookGo.GetComponent<Image>();
+            lookImg.color = new Color(0f, 0f, 0f, 0f);
+            lookImg.raycastTarget = true;
+            TouchLookArea lookArea = lookGo.AddComponent<TouchLookArea>();
+
+            // Chap pastki Virtual Joystick.
+            GameObject joyBg = new GameObject("MoveJoystick", typeof(RectTransform), typeof(Image));
+            joyBg.transform.SetParent(safeGo.transform, false);
+            RectTransform joyRect = joyBg.GetComponent<RectTransform>();
+            joyRect.anchorMin = Vector2.zero;
+            joyRect.anchorMax = Vector2.zero;
+            joyRect.pivot = new Vector2(0.5f, 0.5f);
+            joyRect.anchoredPosition = new Vector2(150f, 150f);
+            joyRect.sizeDelta = new Vector2(190f, 190f);
+            joyBg.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.22f);
+
+            GameObject joyHandle = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+            joyHandle.transform.SetParent(joyBg.transform, false);
+            RectTransform handleRect = joyHandle.GetComponent<RectTransform>();
+            handleRect.anchorMin = new Vector2(0.5f, 0.5f);
+            handleRect.anchorMax = new Vector2(0.5f, 0.5f);
+            handleRect.sizeDelta = new Vector2(78f, 78f);
+            joyHandle.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.65f);
+
+            VirtualJoystick joystick = joyBg.AddComponent<VirtualJoystick>();
+            SetSerializedObjectReference(joystick, "background", joyRect);
+            SetSerializedObjectReference(joystick, "handle", handleRect);
+
+            // O'ng pastki tugmalar.
+            TouchButton fireBtn = CreateTouchButton(safeGo.transform, "Btn_Fire", "OTISH", new Vector2(-140f, 145f), new Vector2(128f, 128f), new Color(0.88f, 0.22f, 0.20f, 0.85f));
+            TouchButton jumpBtn = CreateTouchButton(safeGo.transform, "Btn_Jump", "SAKRASH", new Vector2(-290f, 110f), new Vector2(96f, 96f), new Color(0.18f, 0.45f, 0.88f, 0.82f));
+            TouchButton sprintBtn = CreateTouchButton(safeGo.transform, "Btn_Sprint", "YUGUR", new Vector2(-280f, 225f), new Vector2(92f, 68f), new Color(0.16f, 0.62f, 0.42f, 0.82f));
+            TouchButton interactBtn = CreateTouchButton(safeGo.transform, "Btn_Interact", "KIRISH", new Vector2(-135f, 290f), new Vector2(108f, 68f), new Color(0.92f, 0.68f, 0.14f, 0.88f));
+            TouchButton switchBtn = CreateTouchButton(safeGo.transform, "Btn_Weapon", "QUROL+", new Vector2(-275f, 320f), new Vector2(100f, 58f), new Color(0.28f, 0.28f, 0.36f, 0.85f));
+            TouchButton reloadBtn = CreateTouchButton(safeGo.transform, "Btn_Reload", "R/-", new Vector2(-390f, 110f), new Vector2(82f, 62f), new Color(0.28f, 0.28f, 0.36f, 0.85f));
+
+            // PlayerInputReader ga ulash.
+            PlayerInputReader inputReader = player.GetComponent<PlayerInputReader>();
+            if (inputReader != null)
+            {
+                SetSerializedObjectReference(inputReader, "moveJoystick", joystick);
+                SetSerializedObjectReference(inputReader, "lookArea", lookArea);
+                SetSerializedObjectReference(inputReader, "jumpButton", jumpBtn);
+                SetSerializedObjectReference(inputReader, "sprintButton", sprintBtn);
+                SetSerializedObjectReference(inputReader, "interactButton", interactBtn);
+            }
+
+            // CombatTouchBridge (qurol, tank, samolyot boshqaruvi).
+            CombatTouchBridge bridge = canvasGo.AddComponent<CombatTouchBridge>();
+            SetSerializedObjectReference(bridge, "weaponController", player.GetComponent<WeaponController>());
+            SetSerializedObjectReference(bridge, "playerController", player.GetComponent<PlayerController>());
+            SetSerializedObjectReference(bridge, "moveJoystick", joystick);
+            SetSerializedObjectReference(bridge, "fireButton", fireBtn);
+            SetSerializedObjectReference(bridge, "reloadButton", reloadBtn);
+            SetSerializedObjectReference(bridge, "switchWeaponButton", switchBtn);
+
+            // Yuqori o'ng HUD: Wanted yulduzlar va Qurol/O'q.
+            Text wantedText = CreateHudText(safeGo.transform, "WantedText", "", new Vector2(-28f, -26f), new Vector2(260f, 44f), 32, new Color(1f, 0.82f, 0.15f, 1f), TextAnchor.UpperRight);
+            Text weaponText = CreateHudText(safeGo.transform, "WeaponText", "PM Pistolet  12/96", new Vector2(-28f, -72f), new Vector2(300f, 38f), 22, Color.white, TextAnchor.UpperRight);
+            CombatWantedHudView hud = canvasGo.AddComponent<CombatWantedHudView>();
+            SetSerializedObjectReference(hud, "wantedText", wantedText);
+            SetSerializedObjectReference(hud, "weaponText", weaponText);
+            SetSerializedObjectReference(hud, "weaponController", player.GetComponent<WeaponController>());
+        }
+
+        private static TouchButton CreateTouchButton(Transform parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color bgColor)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 0f);
+            rt.anchorMax = new Vector2(1f, 0f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = size;
+            go.GetComponent<Image>().color = bgColor;
+
+            GameObject textGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textGo.transform.SetParent(go.transform, false);
+            RectTransform trt = textGo.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            Text text = textGo.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.text = label;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = Color.white;
+            text.fontSize = 18;
+            text.raycastTarget = false;
+
+            return go.AddComponent<TouchButton>();
+        }
+
+        private static Text CreateHudText(Transform parent, string name, string initialText, Vector2 anchoredPos, Vector2 size, int fontSize, Color color, TextAnchor alignment)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = size;
+            Text text = go.GetComponent<Text>();
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.text = initialText;
+            text.fontSize = fontSize;
+            text.color = color;
+            text.alignment = alignment;
+            text.raycastTarget = false;
+            return text;
         }
 
         private static void SetSerializedObjectReference(Object target, string propertyName, Object value)
