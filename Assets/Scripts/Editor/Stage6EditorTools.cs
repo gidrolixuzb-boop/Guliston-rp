@@ -3,6 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Guliston.EditorTools
 {
@@ -12,8 +13,16 @@ namespace Guliston.EditorTools
     /// </summary>
     public static class Stage6EditorTools
     {
-        [MenuItem("Guliston/Tools/Build Test Scene", priority = 10)]
+        [MenuItem("Guliston/Tools/Build Test Scene", false, 10)]
         public static void BuildTestScene()
+        {
+            string path = BuildTestSceneSilent();
+            EditorUtility.DisplayDialog("Guliston RP",
+                "Sinov sahnasi yaratildi:\n" + path + "\n\nPlay bosib tekshiring.", "OK");
+        }
+
+        /// <summary>Headless/batchmode CI uchun dialogsiz test sahnasi yaratadi.</summary>
+        public static string BuildTestSceneSilent()
         {
             Scene newScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -57,12 +66,10 @@ namespace Guliston.EditorTools
             string path = folder + "/Guliston_Test.unity";
             EditorSceneManager.SaveScene(newScene, path);
             AssetDatabase.Refresh();
-
-            EditorUtility.DisplayDialog("Guliston RP",
-                "Sinov sahnasi yaratildi:\n" + path + "\n\nPlay bosib tekshiring.", "OK");
+            return path;
         }
 
-        [MenuItem("Guliston/Optimization/Mark Selected Static", priority = 20)]
+        [MenuItem("Guliston/Optimization/Mark Selected Static", false, 20)]
         public static void MarkSelectedStatic()
         {
             foreach (GameObject selected in Selection.gameObjects)
@@ -73,7 +80,7 @@ namespace Guliston.EditorTools
             Debug.Log("[Guliston] Tanlangan obyektlar static qilindi.");
         }
 
-        [MenuItem("Guliston/Optimization/Setup LOD Groups (Selected)", priority = 21)]
+        [MenuItem("Guliston/Optimization/Setup LOD Groups (Selected)", false, 21)]
         public static void SetupLodGroups()
         {
             foreach (GameObject selected in Selection.gameObjects)
@@ -101,7 +108,7 @@ namespace Guliston.EditorTools
             Debug.Log("[Guliston] LOD Group sozlandi. Real LOD uchun alohida mesh darajalari kerak.");
         }
 
-        [MenuItem("Guliston/Optimization/Enable GPU Instancing (Selected)", priority = 22)]
+        [MenuItem("Guliston/Optimization/Enable GPU Instancing (Selected)", false, 22)]
         public static void EnableGpuInstancing()
         {
             int changed = 0;

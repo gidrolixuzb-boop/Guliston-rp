@@ -5,9 +5,9 @@
 - **Dvigatel:** Unity 3D (URP, Universal Render Pipeline), C#.
 - **Platformalar:** Android (API 24+) va iOS.
 - **Dunyo:** 3 km x 3 km (3000 m x 3000 m), tekis, 500 m x 500 m o'lchamdagi 6 x 6 = 36 chunk.
-- **Hozirgi holat:** 1-bosqich (arxitektura), 2-bosqich (chunk streaming), 3-bosqich (player controller, kamera, mobil UI, minish/tushish), 4-bosqich (Car Controller, mashina prefablari, yo'lovchi o'rni, transport streaming'i) va 5-bosqich (do'kon va UI interaksiya tizimi, pul, inventar, saqlash) bajarilgan. 6-bosqich (optimizatsiya, Unity build vositalari va qo'llanma) kodda tayyorlandi; Unity Play va Android APK sinovi qilinmagan.
+- **Hozirgi holat:** 1–6-bosqichlar bajarilgan va 7-bosqich (qurol va jang, NPC AI, 5 yulduzli qidiruv tizimi, tank, samolyot va GTA Sandbox sahna generatori) qo‘shilgan. Hujjat: [`Docs/STAGE7_GTA_AND_3D_MODELS.md`](Docs/STAGE7_GTA_AND_3D_MODELS.md).
 
-> Tekshiruv haqida: bu muhitda Unity Editor yo'q. Barcha 47 ta skript (streaming + 3-, 4- va 5-bosqich) C# kompilyatorida Unity API stub'lari bilan xatosiz (0 xato, 0 ogohlantirish) kompilyatsiya qilindi. Stage3, Stage4 va Stage5 mantiq testlari (pul, inventar stack, do'kon xaridi, yoqilg'i va ta'mirlash narxi, saqlash/yuklash JSON aylanishi) o'tdi. Unity'dagi haqiqiy Play rejimi, `WheelCollider` fizikasi, uGUI tugmalari va telefonda sensorli boshqaruv hali sinalmagan — [`Docs/PLAYER_CONTROLLER.md`](Docs/PLAYER_CONTROLLER.md), [`Docs/VEHICLE.md`](Docs/VEHICLE.md) va [`Docs/UI_AND_ECONOMY.md`](Docs/UI_AND_ECONOMY.md) dagi tekshirish ro'yxatlarini bajarish kerak.
+> Tekshiruv haqida: bu muhitda Unity Editor yo‘q. Barcha 66 ta C# skript `dotnet` kompilyatorida Unity API stub'lari bilan tekshirilgan. Unity'dagi haqiqiy Play rejimi, `WheelCollider` fizikasi, uGUI tugmalari va telefonda sensorli boshqaruv Unity Editor / APK build orqali sinalishi kerak.
 
 ---
 

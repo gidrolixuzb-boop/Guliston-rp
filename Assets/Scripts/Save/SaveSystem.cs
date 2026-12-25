@@ -389,8 +389,20 @@ namespace Guliston.Save
 
             if (playerTransform != null)
             {
+                CharacterController controller = playerTransform.GetComponent<CharacterController>();
+                bool wasEnabled = controller != null && controller.enabled;
+                if (wasEnabled)
+                {
+                    controller.enabled = false;
+                }
+
                 playerTransform.position = new Vector3(data.playerX, data.playerY, data.playerZ);
                 playerTransform.eulerAngles = new Vector3(0f, data.playerYaw, 0f);
+
+                if (wasEnabled)
+                {
+                    controller.enabled = true;
+                }
             }
 
             if (inventory != null)
